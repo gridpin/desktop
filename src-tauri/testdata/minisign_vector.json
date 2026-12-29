@@ -1,0 +1,6 @@
+{
+ "note": "TEST KEY ONLY, made 13.12.2026 for the tests of pro.rs; never signs a release.",
+ "public": "untrusted comment: minisign public key 7DD50EDC539B895A\nRWRaiZtT3A7VfZ6L1MPGGZKe6pNSVOU3U90tq+d3/hmUyzAmBKkJiCEv\n",
+ "sums": "aaaa  gridpin-pro-0.1.4-aarch64-apple-darwin.tar.gz\n",
+ "signature": "untrusted comment: signature from minisign secret key\nRURaiZtT3A7VfeXntuUu6+3QMPnD61iYDUX1GOQaBGEsbjX2CpyHpPW4HIJGyoviSk/YdnxYDGdeqdGqWNNmeK8utcW3ttrnVg8=\ntrusted comment: timestamp:1797152251\tfile:SUMS\thashed\nq3YAmTmsTldrm+a7Ei2depsmqIEV4u7cHwngt/LwKdBGfmiIkSG40z5uQNbCvIdme5sOkKWC3exzAue19ncNAQ==\n"
+}

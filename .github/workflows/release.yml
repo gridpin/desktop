@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: The tag is the version of the program
+        run: |
+          test "v$(node -p 'require("./src-tauri/tauri.conf.json").version')" = "$GITHUB_REF_NAME"
+          grep -qx "version = \"${GITHUB_REF_NAME#v}\"" src-tauri/Cargo.toml
+
+  build:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          # mac-arm64, mac-x64, windows-x64; the pictures of the trial stay behind
+          pattern: "*64"
+          path: out
+          merge-multiple: true
+      - name: Checksums
+        working-directory: out
+        run: |
+          [ "$(ls | wc -l)" -eq 3 ]
+          sha256sum GridPin-Desktop-* > SHA256SUMS
+      # a draft: the owner opens the files on real computers before anyone else gets them
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          draft: true
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: out/*

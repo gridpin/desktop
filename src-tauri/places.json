@@ -1,0 +1,131 @@
+{
+ "release": "v0.14.0",
+ "files": [
+  {
+   "code": "us",
+   "file": "us_poi.bin",
+   "size": 1859679249,
+   "sha256": "0fa2de5b7d40fcfc4eaee989e95693951c871812a0b1e1e392da4aa82de2b957"
+  },
+  {
+   "code": "ca",
+   "file": "ca_poi.bin",
+   "size": 182130633,
+   "sha256": "316d95f203fd13d7d32c3d84e64f629b265c7b7233ef27002a94b22bdf0ada5b"
+  },
+  {
+   "code": "br",
+   "file": "br_poi.bin",
+   "size": 542854656,
+   "sha256": "d4c3f0b4e2915338d29a6d299592ba4e4fe9d178526738b79010f504456d07d1"
+  },
+  {
+   "code": "de",
+   "file": "de_poi.bin",
+   "size": 643962679,
+   "sha256": "d90d175cdedaa826b1b1d1ae15d87a42747c77176277037f465b1cc6655135fb"
+  },
+  {
+   "code": "es",
+   "file": "es_poi.bin",
+   "size": 267962780,
+   "sha256": "575ec5ce0be7181237b0155f1c6b8ac277ba810d4490f0a6b8900aa75d7cbab6"
+  },
+  {
+   "code": "mx",
+   "file": "mx_poi.bin",
+   "size": 274174054,
+   "sha256": "a38f6527b7805673f785a70aa84dae3de054d939c3200773bbb2abdfbea8109c"
+  },
+  {
+   "code": "fr",
+   "file": "fr_poi.bin",
+   "size": 437786752,
+   "sha256": "4d648018f4b80aebf0622f04938a0929ebe9cf97141f3ba352f0bc2c003e27c3"
+  },
+  {
+   "code": "it",
+   "file": "it_poi.bin",
+   "size": 407293424,
+   "sha256": "e1b7bcc1e9e57692c78b7b7574517e10efd44e715d86aad7cd1a99b6cfa28f40"
+  },
+  {
+   "code": "nl",
+   "file": "nl_poi.bin",
+   "size": 137891844,
+   "sha256": "2794b7d3f34c7a68aba8f203de4e6aac8c02f2004282f99ef0b0b86c2418eb36"
+  },
+  {
+   "code": "rs",
+   "file": "rs_poi.bin",
+   "size": 15673960,
+   "sha256": "70f21236c570781a50eed0d233db053a3263eeeed49280741f909e2253d34cb7"
+  },
+  {
+   "code": "au",
+   "file": "au_poi.bin",
+   "size": 149075677,
+   "sha256": "2ab62c2c8843b78ed279ba53158d794f1bbd0f248c8ad68f111bc07cbc54deca"
+  },
+  {
+   "code": "pl",
+   "file": "pl_poi.bin",
+   "size": 115854972,
+   "sha256": "ea6ad2934320d86c27f73cea7359af786f87f4f6e545d7055d81c67e98766a7f"
+  },
+  {
+   "code": "nz",
+   "file": "nz_poi.bin",
+   "size": 26291146,
+   "sha256": "6a60e1de4f6710ae31af2175c938fc12743141a3ceee23f2122772c610d82871"
+  },
+  {
+   "code": "be",
+   "file": "be_poi.bin",
+   "size": 81245815,
+   "sha256": "2230381a5d869b3d9ac2d70a424246c2d066cefef4573cc493e520ce59d133eb"
+  },
+  {
+   "code": "cz",
+   "file": "cz_poi.bin",
+   "size": 42749079,
+   "sha256": "9641446741390f9d72712c210810b4c338184356e55387c50ad30068cb977277"
+  },
+  {
+   "code": "pt",
+   "file": "pt_poi.bin",
+   "size": 46200520,
+   "sha256": "6fcc30d1e730f90d1a8f8260c7319194ebe8736fab102d873081740c0ba81228"
+  },
+  {
+   "code": "dk",
+   "file": "dk_poi.bin",
+   "size": 47836103,
+   "sha256": "37233d21677f6f7232dfdafac1f4f07ad74ea42f0d0f38e9873b75235fc081b8"
+  },
+  {
+   "code": "ch",
+   "file": "ch_poi.bin",
+   "size": 79502735,
+   "sha256": "53e1759e59e3f1a269f8ff7bd7f1a0d8469106d47be13d2cfc046df1e85192ff"
+  },
+  {
+   "code": "no",
+   "file": "no_poi.bin",
+   "size": 42701599,
+   "sha256": "bd09e203c98668e0f957ed0d1e019f3a294651579c1aa1c0d2434e402f5cdc53"
+  },
+  {
+   "code": "fi",
+   "file": "fi_poi.bin",
+   "size": 40204372,
+   "sha256": "05af83ab1cf1f4e8e6219dd0454d916799357aae6d0c73855473a01b069d64a5"
+  },
+  {
+   "code": "at",
+   "file": "at_poi.bin",
+   "size": 68810600,
+   "sha256": "b22a12589a9a77f74422069b569942425e5056b615c82ae40943cf05c90bbfd9"
+  }
+ ]
+}

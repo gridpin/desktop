@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GridPin Desktop</title>
+<link rel="stylesheet" href="style.css">
+<!-- The row for a phone lives here and not in style.css: the page is asked anew on every visit, style.css may come from
+     the cache of the browser, and the row must not show on a wide screen beside an older style.css. -->
+<style>.quick{display:none}@media(max-width:760px){:root.page .quick{display:flex;gap:8px;padding:8px var(--edge,14px) 0}.quick .new,.quick .look{flex:1;width:auto;margin:0;height:38px}}</style>
+<script src="theme.js"></script>
+</head>
+<body>
+<!-- The window: one panel on the left — tables, the steps of the open table, countries,
+     updates and the subscription at the bottom; the work of the current step on the right, with Back and the main
+     action always in one line at the bottom. -->
+<aside class="side" id="side">
+  <div class="brand" data-only="window">Grid<span>Pin</span> <em>Desktop</em></div>
+  <button class="new" id="nav-new">＋ New table</button>
+  <button class="look" id="nav-look"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v5M8 10v5M1 8h5M10 8h5"/></svg> Look up an address</button>
+  <div class="busy" id="busy" hidden></div>
+  <div class="sec">Tables</div>
+  <div class="scroll" id="side-tables"></div>
+  <div class="bottom">
+    <button class="item" id="nav-countries"><b>Countries</b><small id="countries-small"></small></button>
+    <button class="item" id="nav-updates" data-only="window"><b>Check for updates</b><small id="updates-small">Asks only when you press it</small></button>
+    <div class="bottom" data-only="page"><button class="acct" id="nav-desktop"><span class="av">↓</span><span><b>GridPin Desktop</b><small>In preparation</small></span></button></div>
+    <div class="bottom" data-only="window"><button class="acct" id="nav-account"><span class="av" id="acct-av"></span><span><b id="acct-title"></b><small id="acct-sub"></small></span></button></div>
+    <div class="priv">Your tables stay on this computer</div>
+  </div>
+</aside>
+
+<main class="pane">
+<div class="navbar"><button class="navb" id="menu" data-only="page" aria-label="Menu">☰</button><button class="navb" id="nav-back" title="Back (⌘[)" aria-label="Back" disabled>‹</button><button class="navb" id="nav-fwd" title="Forward (⌘])" aria-label="Forward" disabled>›</button><span class="grow"></span><select class="helpb lang" id="nav-lang" aria-label="Language"></select><button class="helpb" id="nav-theme" data-only="window"></button><button class="helpb" id="nav-help" title="Help (⌘?)">? Help</button></div>
+<div class="quick" data-only="page"><button class="new" id="q-new">＋ New table</button><button class="look" id="q-look"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v5M8 10v5M1 8h5M10 8h5"/></svg> Look up an address</button></div>
+<div class="update" id="update" hidden><div><b id="update-title"></b><div class="note" id="update-text"></div></div><div class="row" id="update-buttons"></div></div>
+<div class="banner" id="old-banner" hidden><span id="old-text"></span><button class="btn sm" id="old-check">Check for updates</button></div>
+<div class="banner" id="strip" hidden><span id="strip-text"></span><span class="row" id="strip-buttons"></span></div>
+
+<!-- a new table -->
+<section class="screen" id="s-start">
+  <div class="work center">
+    <h3 class="q">Turn a table of addresses into coordinates</h3>
+    <p class="sub">Or coordinates into addresses. Your file stays on this computer, nothing is uploaded.</p>
+    <div class="drop" id="drop" tabindex="0"><div class="ico">⤓</div><b>Drop an Excel or CSV file here</b><p>or</p><p><button class="btn main" id="choose">Choose a file…</button></p></div>
+    <p style="margin:12px 0 0"><a class="link" id="paste-open">Or paste a list of addresses…</a></p>
+    <div class="err" id="start-err" hidden><h4 id="start-err-title"></h4><p id="start-err-text"></p></div>
+    <div class="promises"><span>No account, no row limit</span><span data-only="window">Works without the internet</span><span data-only="page">Works offline once loaded</span><span>Your file is never changed</span></div>
+  </div>
+</section>
+
+<!-- a list of addresses pasted instead of a file -->
+<section class="screen" id="s-paste" hidden>
+  <div class="work">
+    <h3 class="q">Paste your addresses</h3>
+    <p class="sub">One address per line, or cells copied from a workbook.</p>
+    <p class="note try" id="paste-try" data-t>No list at hand? <span id="paste-press">Press</span> <button class="kbd" id="paste-tab">Tab</button> to fill in <span id="paste-what"></span>.</p>
+    <textarea id="paste-text" rows="13" spellcheck="false" aria-label="Addresses, one per line"></textarea>
+    <div class="err" id="paste-err" hidden><h4>The list was not saved</h4><p id="paste-err-text"></p></div>
+    <p class="note" id="paste-note"></p>
+  </div>
+  <div class="foot"><button class="btn" id="paste-back">← Back</button><span class="row"><span class="note" data-only="window">Next: where to keep the list. The answers are written beside it.</span><button class="btn main" id="paste-next" disabled>Continue →</button></span></div>
+</section>
+
+<!-- one address or one point, without a table -->
+<section class="screen" id="s-look" hidden>
+  <div class="work map-work">
+    <h3 class="q">Look up an address or a point</h3>
+    <p class="sub">Type an address or coordinates, or press a place on the map. Nothing leaves this computer.</p>
+    <form class="look-ask" id="look-ask"><select id="look-country" aria-label="Country"></select><div class="look-in"><input id="look-text" autocomplete="off" spellcheck="false" aria-label="Address or coordinates"><button type="button" class="kbd" id="look-tab" tabindex="-1">Tab</button></div><button class="btn main" id="look-go">Find</button></form>
+    <p class="note" id="look-hint" role="status"></p>
+    <div class="list" id="look-take" hidden></div>
+    <div class="err" id="take-err" hidden><h4 id="take-err-title"></h4><p id="take-err-text"></p><div class="row" id="take-err-buttons"></div></div>
+    <div class="err" id="look-err" hidden><h4>There is no country file yet</h4><p>The answers and the map come from a country file. Take one first; it is free.</p><p><button class="btn sm main" id="look-get">Choose a country</button></p></div>
+    <div class="map-host" id="look-host"></div>
+  </div>
+</section>
+
+<!-- step: the country -->
+<section class="screen" id="s-country" hidden>
+  <div class="work">
+    <div class="kick" data-kick="country"></div>
+    <h3 class="q" id="country-title"></h3>
+    <div class="row" style="margin:12px 0 10px"><div class="filechip"><span class="xl" id="file-kind">XLSX</span><b id="file-name"></b><span class="note" id="file-info"></span></div><select class="sheet" id="sheet" hidden></select></div>
+    <div class="layout" id="layout"><label><input type="checkbox" id="layout-header"> The first line is the names of the columns</label><label id="layout-split-box">Read each line as <select class="sheet" id="layout-split"><option value="list">one address</option><option value="columns">columns</option></select></label>
+      <pre class="head2" id="layout-head" tabindex="0" aria-label="The first two lines of the file"></pre></div>
+    <p class="sub" id="country-sub">Choose the country. It is downloaded once, then works without the internet.</p>
+    <div class="card" id="pick-card" hidden>
+      <div class="pick"><div><div class="name" id="pick-name"></div><div class="note" id="pick-note"></div></div><div class="row" id="pick-buttons"></div></div>
+      <div id="pick-progress" hidden><div class="bar"><i id="pick-bar"></i></div><div class="note" id="pick-status"></div></div>
+    </div>
+    <div class="err" id="country-err" hidden><h4 id="country-err-title"></h4><p id="country-err-text"></p><div class="row" id="country-err-buttons"></div></div>
+    <div class="row" style="margin-top:14px"><a class="link" id="other-country">Another country…</a><a class="link" id="from-disk">I have the country file on a disk…</a></div>
+    <div class="list" id="country-list" hidden></div>
+  </div>
+  <div class="foot"><button class="btn" id="country-back">← Back</button><span class="row"><span class="note" id="country-hint"></span><button class="btn main" id="country-next" disabled>Continue →</button></span></div>
+</section>
+
+<!-- step: the columns and the first answers -->
+<section class="screen" id="s-columns" hidden>
+  <div class="work">
+    <div class="kick" data-kick="columns"></div>
+    <h3 class="q" id="columns-title"></h3>
+    <p class="sub" id="columns-sub"></p>
+    <div class="tabs way" id="way"></div>
+    <div class="chips" id="chips"></div>
+    <div class="co-note" id="name-note" hidden></div>
+    <p class="note" id="trial-wait" hidden style="margin-top:14px"></p>
+    <table class="t" id="trial"></table>
+    <p class="note" style="margin-top:8px" id="trial-sum"></p>
+    <div class="err" id="trial-err" hidden><h4 id="trial-err-title"></h4><p id="trial-err-text"></p><div class="row" id="trial-err-buttons"></div></div>
+  </div>
+  <div class="foot"><button class="btn" id="columns-back">← Back</button><button class="btn main" id="columns-next">Continue →</button></div>
+</section>
+
+<!-- step: what else the subscription does with this table (only what works today) -->
+<section class="screen" id="s-extras" hidden>
+  <div class="work">
+    <div class="kick" id="extras-kick"></div>
+    <h3 class="q" id="extras-title"></h3>
+    <p class="sub" id="extras-sub"></p>
+    <p class="note" style="margin:-6px 0 12px"><a class="link" id="extras-help">What each of these does, and which plan has it</a></p>
+    <div id="extras-list"></div>
+    <div class="row" style="margin-top:16px" id="extras-buttons"></div>
+    <p class="note" style="margin-top:10px" id="extras-note"></p>
+  </div>
+  <div class="foot"><button class="btn" id="extras-back">← Back</button><span class="row" id="extras-foot"></span></div>
+</section>
+
+<!-- step: the run -->
+<section class="screen" id="s-run" hidden>
+  <div class="work center">
+    <div class="pct" id="pct">0%</div>
+    <div style="width:100%;max-width:560px"><div class="bar"><i id="run-bar" style="width:0"></i></div></div>
+    <p class="sub" style="margin-bottom:8px" id="run-status">Starting…</p>
+    <div class="row" style="gap:22px;font-size:var(--fs-lead);margin-bottom:22px"><span style="color:var(--good)" id="run-found"></span><span style="color:var(--accent)" id="run-check"></span><span style="color:var(--text-muted)" id="run-none"></span></div>
+    <div class="row"><button class="btn" id="pause">Pause</button><button class="btn" id="cancel">Cancel</button></div>
+    <p class="note" style="margin-top:22px;max-width:500px"><span data-only="window">You can close this window or let the computer sleep. Next time GridPin continues from the same row.</span><span data-only="page">Keep this tab open until the end: a page cannot continue after it is closed. You can look at other tables and the map meanwhile.</span></p>
+  </div>
+</section>
+
+<!-- step: review by hand -->
+<section class="screen" id="s-review" hidden>
+  <div class="work">
+    <div class="kick" data-kick="review"></div>
+    <h3 class="q" id="rv-title"></h3>
+    <p class="sub" id="rv-text"></p>
+    <div class="list" id="rv-steps"></div>
+    <div id="rv-rows"></div>
+    <div class="err" id="rv-err" hidden><h4 id="rv-err-title"></h4><p id="rv-err-text"></p><div class="row" id="rv-err-buttons"></div></div>
+    <p class="note" style="margin-top:10px" id="rv-note"></p>
+  </div>
+  <div class="foot"><span class="row" id="rv-left"></span><span class="row" id="rv-buttons"></span></div>
+</section>
+
+<!-- step: the result -->
+<section class="screen" id="s-result" hidden>
+  <div class="work">
+    <div class="kick" data-kick="result"></div>
+    <h3 class="q" id="done-title"></h3>
+    <p class="sub" style="margin-bottom:0" id="done-sub"></p>
+    <div class="tiles"><div class="tile f"><b id="t-found"></b><span id="t-found-says"></span></div><div class="tile c"><b id="t-check"></b><span id="t-check-says"></span></div><div class="tile"><b id="t-none"></b><span id="t-none-says"></span></div></div>
+    <div class="row"><button class="btn main" id="open-result"><span data-only="window">Open the result</span><span data-only="page">Download the result</span></button><button class="btn" id="reveal-result" data-only="window">Show in folder</button><button class="btn" id="review-again" data-only="window" hidden></button><button class="btn" id="map-result">See on the map</button><button class="btn" id="analyse-result" data-only="window">Analyse the result</button><button class="btn" id="report-result" data-only="window">Table report</button><button class="btn" id="compare-result" data-only="window">Compare with an earlier result</button></div>
+    <p class="note warn" id="open-err" hidden style="margin-top:8px"></p>
+    <div class="tabs" style="margin-top:20px"><span class="tab on" data-v="check" id="tab-check"></span><span class="tab" data-v="none" id="tab-none"></span></div>
+    <table class="t" id="result-rows"></table>
+    <div class="note" style="margin-top:8px" id="result-more"></div>
+    <div id="remove-line" style="margin-top:18px"></div>
+  </div>
+  <div class="foot"><button class="btn" id="again">← Change settings and geocode again</button><button class="btn" id="another">Geocode another table</button></div>
+</section>
+
+<!-- step: analysis of the result -->
+<section class="screen" id="s-compare" hidden>
+  <div class="work">
+    <h3 class="q">What changed</h3>
+    <p class="sub" id="cmp-sub" role="status"></p>
+    <div class="cmp-pick" id="cmp-pick"></div>
+    <div class="err" id="cmp-err" hidden><h4>The results could not be compared</h4><p id="cmp-err-text"></p></div>
+    <div class="rv-reasons" id="cmp-kinds" hidden></div>
+    <table class="t" id="cmp-rows"></table>
+    <div id="cmp-pager"></div>
+    <div class="row" id="cmp-foot" hidden style="margin-top:14px"><button class="btn" id="cmp-save">Save the changes</button><span class="note" id="cmp-saved" role="status"></span></div>
+  </div>
+</section>
+
+<!-- step: the rows on a map -->
+<section class="screen" id="s-map" hidden>
+  <div class="work map-work">
+    <div class="kick" data-kick="map"></div>
+    <h3 class="q">Your rows on the map</h3>
+    <p class="sub">Drawn on this computer from the country file. Nothing is loaded from the internet.</p>
+    <div class="map-kinds"><button class="map-kind" id="map-kind-0" title="Show or hide the found rows"><i class="ok"></i><span></span></button><button class="map-kind" id="map-kind-1" title="Show or hide the rows to check"><i class="chk"></i><span></span></button><span class="note" id="map-none"></span><span id="map-chips"></span><span class="note" id="map-note" role="status"></span></div>
+    <div class="err" id="map-err" hidden><h4>The map cannot be drawn</h4><p id="map-err-text"></p></div>
+    <div class="map-host" id="map-host">
+    <div class="map-box" id="map-box" tabindex="0" role="application" aria-label="Map. Arrows move it, plus and minus zoom, a press on a point shows its row, a press elsewhere the nearest address."><canvas id="map-canvas"></canvas>
+      <div class="map-card" id="map-card" hidden></div>
+      <div class="map-buttons"><button id="map-in" title="Closer">+</button><button id="map-out" title="Farther">−</button></div>
+      <div class="map-views" role="group" aria-label="What the map shows"><button id="map-v-country"></button><button id="map-v-all"></button><button id="map-v-city"></button></div>
+      <div class="map-scale" id="map-scale"><span></span><div></div></div></div></div>
+  </div>
+</section>
+
+<section class="screen" id="s-analysis" hidden>
+  <div class="an-split">
+    <div class="work">
+      <div class="kick" data-kick="analysis"></div>
+      <h3 class="q">Analysis</h3>
+      <p class="sub" id="an-sub"></p>
+      <div class="an-tools"><input type="search" id="an-search" placeholder="Search every cell, Enter to keep it"><span id="an-chips"></span><button class="btn sm" id="an-clear" hidden>Clear filters</button><button class="btn sm" id="an-map">Show on the map</button></div>
+      <div class="err" id="an-err" hidden><h4>The answer file cannot be read</h4><p id="an-err-text"></p></div>
+      <div class="an-wrap"><table class="an-t" id="an-table"></table></div>
+      <p class="note" id="an-none" hidden>No row passes these filters.</p>
+      <div id="an-pager"></div>
+    </div>
+    <aside class="an-panel" id="an-panel" hidden></aside>
+  </div>
+</section>
+
+<!-- a run that stopped before the end -->
+<section class="screen" id="s-stopped" hidden>
+  <div class="work">
+    <h3 class="q" id="stopped-title"></h3>
+    <p class="sub" id="stopped-sub"></p>
+    <div class="err" id="stopped-err" hidden><h4 id="stopped-err-title"></h4><p id="stopped-err-text"></p></div>
+  </div>
+  <div class="foot"><button class="btn" id="stopped-discard">Discard this run</button><button class="btn main" id="stopped-continue">Continue →</button></div>
+</section>
+
+<!-- the gridpin-pro licence agreement, read and accepted in the window -->
+<section class="screen" id="s-eula" hidden>
+  <div class="work">
+    <h3 class="q">The gridpin-pro licence agreement</h3>
+    <p class="sub" id="eula-sub"></p>
+    <div class="eula" id="eula-text"></div>
+    <div class="err" id="eula-err" hidden><h4 id="eula-err-title"></h4><p id="eula-err-text"></p><div class="row" id="eula-err-buttons"></div></div>
+    <p class="note" style="margin-top:12px" id="eula-note"></p>
+  </div>
+  <div class="foot"><span class="row" id="eula-left"></span><span class="row" id="eula-buttons"></span></div>
+</section>
+
+<!-- countries on this computer; the paid editions and the data layers of a subscription -->
+<section class="screen" id="s-countries" hidden>
+  <div class="work">
+    <h3 class="q">Countries</h3>
+    <p class="sub" id="cl-sub">A country is downloaded once, then works without the internet.</p>
+    <h4 class="h4" style="margin-top:0"><span data-only="window">On this computer</span><span data-only="page">In this browser</span></h4>
+    <div class="list" id="cl-here"></div>
+    <div class="err" id="cl-err" hidden><h4 id="cl-err-title"></h4><p id="cl-err-text"></p><div class="row" id="cl-err-buttons"></div></div>
+    <h4 class="h4">Add a country</h4>
+    <div class="list" id="cl-all"></div>
+    <p class="note" style="margin-top:14px" id="cl-left" hidden></p>
+    <p class="row" style="margin-top:14px"><a class="link" id="cl-disk">I have a country file on a disk…</a></p>
+    <p class="note" style="margin-top:14px" id="cl-free" hidden>A subscription brings a fresher edition of each country every month. <a class="link" id="cl-free-link">What a subscription adds</a></p>
+  </div>
+</section>
+
+<!-- the subscription: what I have (subscriber), or what a subscription adds and the key (free) -->
+<section class="screen" id="s-key" hidden>
+  <div class="work">
+    <div id="key-enter">
+      <h3 class="q">You are on the free plan</h3>
+      <p class="sub">Geocoding is free, with no row limit. A Starter or Pro subscription adds:</p>
+      <div class="list"><div class="li"><span><b>Fresh country files every month</b></span></div><div class="li"><span><b>Review uncertain rows by hand</b> <span class="s">· a step of every table</span></span></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn main" id="see-plans">See plans</button><span class="note">opens gridpin.dev/buy in your browser</span></div>
+      <h4 class="h4">Already paid?</h4>
+      <p class="sub" style="margin-bottom:10px">The key is in the email you got after paying, and on your order page.</p>
+      <div class="row"><input class="keyfield" id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key here"><button class="btn" id="key-check">Check the key</button></div>
+      <p class="note" style="margin-top:8px">Check the key asks api.gridpin.dev once. The key is kept in this computer's password store, not in a file.</p>
+    </div>
+    <div id="key-have" hidden>
+      <div class="banner calm" id="key-back" hidden style="margin-bottom:18px"><span id="key-back-text"></span><span id="key-back-button"></span></div>
+      <h3 class="q" id="sub-title"></h3>
+      <p class="sub">What your subscription gives in this window.</p>
+      <div class="list" id="sub-list"></div>
+    </div>
+    <div class="err" id="key-err" hidden><h4 id="key-err-title"></h4><p id="key-err-text"></p><div class="row" id="key-err-buttons"></div></div>
+  </div>
+  <div class="foot" id="key-foot" hidden><a class="link" id="key-forget">Forget the key</a><button class="btn" id="key-recheck">Check again</button></div>
+</section>
+<!-- the page in a browser: what the program does that a page cannot -->
+<section class="screen" id="s-desktop" data-only="page" hidden>
+  <div class="work">
+    <h3 class="q">GridPin Desktop</h3>
+    <p class="sub">In preparation: the same screens as a program on your computer. Geocoding will be free there too, with no row limit. It will add:</p>
+    <div class="list">
+      <div class="li"><span><b>The United States</b> <span class="s">· its file of 1.45 GB is too large for a page</span></span></div>
+      <div class="li"><span><b>Long tables</b> <span class="s">· all the cores of your processor, and a run continues after a restart</span></span></div>
+      <div class="li"><span><b>Analysis of the result</b> <span class="s">· filters, search and statistics of every column</span></span></div>
+      <div class="li"><span><b>Place names</b> <span class="s">· stations, museums and hotels found by their names</span></span></div>
+      <div class="li"><span><b>Review by hand, table report, columns from data layers</b> <span class="s">· with a subscription</span></span><span class="tag">Starter and Pro</span></div>
+    </div>
+    <div class="row" style="margin-top:16px"><a class="btn main" href="/try" target="_top">Ways to use GridPin today</a></div>
+  </div>
+</section>
+<section class="screen" id="s-help" hidden>
+  <div class="work help">
+    <h3 class="q">Help</h3>
+    <div class="help-grid"><nav class="help-nav" id="help-nav"></nav><article class="help-body" id="help-body"></article></div>
+  </div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

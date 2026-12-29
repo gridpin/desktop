@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The window may pick files and where to save a pasted list, open the result and set its own light or dark theme; everything else goes through the program's own commands.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-theme",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "opener:allow-reveal-item-in-dir",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://gridpin.dev/*"
+        },
+        {
+          "url": "https://api.gridpin.dev/access"
+        }
+      ]
+    }
+  ]
+}

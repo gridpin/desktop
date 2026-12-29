@@ -1,0 +1,246 @@
+{
+ "at": {
+  "region": true,
+  "county": true,
+  "place_kinds": 273,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "au": {
+  "region": true,
+  "county": true,
+  "place_kinds": 269,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": [
+   "sa2"
+  ]
+ },
+ "be": {
+  "region": true,
+  "county": true,
+  "place_kinds": 274,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "br": {
+  "region": true,
+  "county": true,
+  "place_kinds": 269,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "ca": {
+  "region": true,
+  "county": true,
+  "place_kinds": 274,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": [
+   "da"
+  ]
+ },
+ "ch": {
+  "region": true,
+  "county": true,
+  "place_kinds": 275,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "cz": {
+  "region": true,
+  "county": true,
+  "place_kinds": 256,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "de": {
+  "region": true,
+  "county": true,
+  "place_kinds": 280,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "dk": {
+  "region": true,
+  "county": true,
+  "place_kinds": 270,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "es": {
+  "region": true,
+  "county": true,
+  "place_kinds": 280,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "fi": {
+  "region": true,
+  "county": true,
+  "place_kinds": 268,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "fr": {
+  "region": true,
+  "county": true,
+  "place_kinds": 275,
+  "buildings": false,
+  "entities": true,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "it": {
+  "region": true,
+  "county": true,
+  "place_kinds": 277,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "mx": {
+  "region": true,
+  "county": true,
+  "place_kinds": 267,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "nl": {
+  "region": true,
+  "county": true,
+  "place_kinds": 275,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "no": {
+  "region": true,
+  "county": true,
+  "place_kinds": 269,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "nz": {
+  "region": true,
+  "county": true,
+  "place_kinds": 259,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "pl": {
+  "region": true,
+  "county": true,
+  "place_kinds": 264,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "pt": {
+  "region": true,
+  "county": true,
+  "place_kinds": 261,
+  "buildings": false,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "rs": {
+  "region": true,
+  "county": true,
+  "place_kinds": 242,
+  "buildings": true,
+  "entities": false,
+  "census": false,
+  "municipal": false,
+  "congress": [],
+  "areas": []
+ },
+ "us": {
+  "region": true,
+  "county": true,
+  "place_kinds": 285,
+  "buildings": false,
+  "entities": false,
+  "census": true,
+  "municipal": true,
+  "congress": [
+   "cd112",
+   "cd113",
+   "cd114",
+   "cd115",
+   "cd116",
+   "cd118",
+   "cd119",
+   "cd120"
+  ],
+  "areas": []
+ }
+}

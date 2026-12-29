@@ -1,0 +1,13 @@
+{
+ "about": "One set of answers judged by both verdicts of GridPin Desktop: the Rust one (src-tauri/src/table.rs) and the JS one (ui/table.js). weak is what the engine writes for the answer.",
+ "cases": [
+  {"precision": "house", "confidence": 0.94, "flags": ["street_exact"], "weak": false, "verdict": "found", "reason": ""},
+  {"precision": "interp", "confidence": 0.80, "flags": ["street_exact"], "weak": false, "verdict": "found", "reason": ""},
+  {"precision": "near", "confidence": 0.70, "flags": ["street_exact"], "weak": false, "verdict": "check", "reason": "the number asked is not in the file: this is the nearest house of the street"},
+  {"precision": "street", "confidence": 0.50, "flags": ["street_exact"], "weak": false, "verdict": "check", "reason": "only the street was found, not the house"},
+  {"precision": "intersection", "confidence": 0.60, "flags": [], "weak": false, "verdict": "check", "reason": "a crossing of two streets, not a house"},
+  {"precision": "city", "confidence": 0.50, "flags": ["place_exact"], "weak": true, "verdict": "check", "reason": "a weak answer: the engine does not stand behind it"},
+  {"precision": "house", "confidence": 0.94, "flags": ["street_exact", "ambiguous_far"], "weak": false, "verdict": "check", "reason": "streets of this name lie far apart: add the town"},
+  {"precision": "house", "confidence": 0.20, "flags": ["street_fuzzy"], "weak": true, "verdict": "check", "reason": "a weak answer: the engine does not stand behind it"}
+ ]
+}
